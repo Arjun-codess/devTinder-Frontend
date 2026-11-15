@@ -1,16 +1,17 @@
 import React, { useState } from 'react'
+import axios from "axios";
 
 const Login = () => {
 
-  const {emailId,setEmailId} = useState("")
-  const {password,setPassword} = useState("")
+  const [emailId,setEmailId] = useState("")
+  const [password,setPassword] = useState("")
 
   const handleLogin = async () => {
     try {
       const res = await axios.post("http://localhost:3000/login",{
         emailId,
         password,
-      })
+      },{ withCredentials: true});
     } catch (error) {
       console.log(error);
       
@@ -42,3 +43,4 @@ const Login = () => {
 }
 
 export default Login
+
