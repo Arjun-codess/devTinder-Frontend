@@ -1,5 +1,6 @@
 import React from 'react'
 import { useSelector } from 'react-redux'
+import { Link } from 'react-router-dom';
 const NavBar = () => {
 
   const user = useSelector(store => store.user)
@@ -40,9 +41,9 @@ const NavBar = () => {
 <div className="navbar bg-base-300 shadow-sm sticky top-0 z-50 px-3 md:px-6">
 
   <div className="flex-1 min-w-0">
-    <a className="btn btn-ghost text-lg md:text-xl whitespace-nowrap">
+    <Link to="/" className="btn btn-ghost text-lg md:text-xl whitespace-nowrap">
       👨‍💻devTinder
-    </a>
+    </Link>
   </div>
 
   {user && (
@@ -77,13 +78,13 @@ const NavBar = () => {
           className="menu menu-sm dropdown-content bg-base-100 rounded-box z-50 mt-3 w-48 p-2 shadow-lg"
         >
           <li>
-            <a>Profile</a>
+            <Link to="/profile">Profile</Link>
           </li>
           <li>
             <a>Settings</a>
           </li>
           <li>
-            <a>Logout</a>
+            <Link to="/login">Logout</Link>
           </li>
         </ul>
       </div>
