@@ -9,6 +9,7 @@ const Login = () => {
 
   const [emailId,setEmailId] = useState("rahul@gmail.com")
   const [password,setPassword] = useState("Rahul@123")
+  const [error, setError] = useState("")
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -22,7 +23,7 @@ const Login = () => {
       dispatch(addUser(res.data));
       navigate("/")
     } catch (error) {
-      console.log(error);
+      setError(error?.response?.data || "Something went wrong" );
       
     }
   }
@@ -43,7 +44,7 @@ const Login = () => {
     <label className="label my-2">Password</label>
     <input type="password" value={password} className="input w-full" placeholder="Password"
     onChange={(e) => setPassword(e.target.value)} />
-
+    <p className="text-red-500">{error}</p>
     <button className="btn btn-neutral mt-4" onClick={handleLogin}>Login</button>
 
   </fieldset>
