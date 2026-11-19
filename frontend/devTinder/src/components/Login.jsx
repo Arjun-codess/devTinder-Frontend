@@ -7,8 +7,8 @@ import { BASE_URL } from '../utils/constant';
 
 const Login = () => {
 
-  const [emailId,setEmailId] = useState("rahul@gmail.com")
-  const [password,setPassword] = useState("Rahul@123")
+  const [emailId,setEmailId] = useState("elon@gmail.com")
+  const [password,setPassword] = useState("Elon@123")
   const [error, setError] = useState("")
   const dispatch = useDispatch();
   const navigate = useNavigate();
