@@ -75,7 +75,7 @@ const Connections = () => {
               </p>
             </div>
 
-            <div className="flex gap-2 sm:flex-col lg:flex-row">
+            {/* <div className="flex gap-2 sm:flex-col lg:flex-row">
               <button className="btn btn-primary btn-sm">
                 Accept
               </button>
@@ -83,7 +83,7 @@ const Connections = () => {
               <button className="btn btn-outline btn-error btn-sm">
                 Reject
               </button>
-            </div>
+            </div> */}
 
           </div>
         ))}
