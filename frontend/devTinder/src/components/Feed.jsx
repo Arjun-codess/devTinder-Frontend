@@ -27,6 +27,8 @@ const Feed = () => {
     getFeed();
   }, []);
 
+  if(feed.length <= 0) return <h1 className="flex justify-center">No more user exist</h1>
+
   return (
     <div className="flex justify-center flex-wrap gap-6 my-10">
       {feed?.map((user) => (
