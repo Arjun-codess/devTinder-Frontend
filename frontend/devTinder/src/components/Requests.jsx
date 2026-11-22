@@ -2,11 +2,25 @@ import axios from "axios";
 import { useEffect } from "react";
 import { BASE_URL } from "../utils/constant";
 import { useDispatch, useSelector } from "react-redux";
-import { addRequests } from "../utils/requestSlice";
+import { addRequests, removeRequest } from "../utils/requestSlice";
 
 const Requests = () => {
   const requests = useSelector((store) => store.requests);
   const dispatch = useDispatch();
+
+  const reviewRequest = async (status, requestId) => {
+    try {
+      await axios.post(
+        `${BASE_URL}/request/review/${status}/${requestId}`,
+        {},
+        { withCredentials: true },
+      );
+      dispatch(removeRequest(requestId))
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
   const fetchRequests = async () => {
     try {
       const res = await axios.get(BASE_URL + "/user/requests", {
@@ -24,7 +38,7 @@ const Requests = () => {
   }, []);
 
   if (!requests) return;
-  if (requests.length === 0) return <h1>No Request Found</h1>;
+  if (requests.length === 0) return <h1 className="flex justify-center">No Request Found</h1>;
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-10">
@@ -53,7 +67,7 @@ const Requests = () => {
                     src={
                       user.photoUrl || "https://placehold.co/200x200?text=User"
                     }
-                    // alt={user.firstName}
+                    alt="photo"
                   />
                 </div>
               </div>
@@ -75,9 +89,17 @@ const Requests = () => {
               </div>
 
               <div className="flex gap-2 sm:flex-col lg:flex-row">
-                <button className="btn btn-primary btn-sm">Accept</button>
+                <button
+                  onClick={() => reviewRequest("accepted", request._id)}
+                  className="btn btn-primary btn-sm"
+                >
+                  Accept
+                </button>
 
-                <button className="btn btn-outline btn-error btn-sm">
+                <button
+                  onClick={() => reviewRequest("rejected", request._id)}
+                  className="btn btn-outline btn-error btn-sm"
+                >
                   Reject
                 </button>
               </div>

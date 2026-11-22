@@ -54,7 +54,7 @@ const Connections = () => {
               <div className="w-16 h-16 rounded-full ring ring-primary ring-offset-base-100 ring-offset-2">
                 <img
                   src={connection.photoUrl || "https://placehold.co/200x200?text=User"}
-                //   alt={connection.firstName}
+                  alt="photo"
                 />
               </div>
             </div>
