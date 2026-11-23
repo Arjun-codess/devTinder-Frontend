@@ -34,9 +34,6 @@ const Connections = () => {
 
       <div className="mb-8">
         <h1 className="text-3xl font-bold">My Connections</h1>
-        <p className="text-base-content/60 mt-2">
-          Your developer network
-        </p>
         <p className="text-sm text-primary font-semibold mt-2">
           {connections.length} Connections
         </p>
