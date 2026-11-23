@@ -1,5 +1,4 @@
 import axios from "axios";
-import React from "react";
 import { BASE_URL } from "../utils/constant";
 import { removeUserFromFeed } from "../utils/feedSlice";
 import { useDispatch } from "react-redux";

@@ -27,13 +27,17 @@ const Feed = () => {
     getFeed();
   }, []);
 
-  if(feed.length <= 0) return <h1 className="flex justify-center">No more user exist</h1>
+  if (!feed || feed.length === 0) {
+    return (
+      <h1 className="flex justify-center mt-10 text-xl font-semibold">
+        No more users exist
+      </h1>
+    );
+  }
 
   return (
-    <div className="flex justify-center flex-wrap gap-6 my-10">
-      {feed?.map((user) => (
-        <UserCard key={user._id} user={user} />
-      ))}
+    <div className="flex justify-center my-10">
+      <UserCard user={feed[0]} />
     </div>
   );
 };
