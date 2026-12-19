@@ -7,6 +7,7 @@ import appStore from "./utils/appStore";
 import Feed from "./components/Feed";
 import Connections from "./components/Connections";
 import Requests from "./components/Requests";
+import Search from "./components/Search";
 import DeveloperProfile from "./components/DeveloperProfile";
 
 function App() {
@@ -23,6 +24,7 @@ function App() {
             <Route path="/connections" element ={<Connections/>}/>
             <Route path="/requests" element ={<Requests/>}/>
             <Route path="/profile/:userId" element={<DeveloperProfile />}/>
+            <Route path="/search" element={<Search />} />
           </Route>
       </Routes>
     </BrowserRouter>
